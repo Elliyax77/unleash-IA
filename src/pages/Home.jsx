@@ -1,6 +1,6 @@
 import React from 'react';
 import Hero from '../components/Hero';
-import Marquee from '../components/Marquee';
+import StudioBar from '../components/StudioBar';
 import Services from '../components/Services';
 import Work from '../components/Work';
 import Masterclass from '../components/Masterclass';
@@ -8,7 +8,7 @@ import Masterclass from '../components/Masterclass';
 const Home = () => (
   <>
     <Hero />
-    <Marquee />
+    <StudioBar />
     <Services />
     <Work />
     <Masterclass />
