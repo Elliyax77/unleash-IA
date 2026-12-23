@@ -22,7 +22,7 @@ const Work = () => (
           <Reveal
             as="article"
             key={p.title}
-            className={`case ${i % 2 ? 'case--flip' : ''} ${p.portrait ? 'case--portrait' : ''}`}
+            className={`case ${i % 2 ? 'case--flip' : ''} ${p.screens ? 'case--phones' : ''}`}
           >
             <div className="case-stage">
               <a
@@ -43,14 +43,31 @@ const Work = () => (
                 </div>
 
                 <div className="case-viewport">
-                  <img
-                    src={p.image}
-                    alt={`Captura de la web de ${p.title}`}
-                    loading="lazy"
-                    decoding="async"
-                    width={p.portrait ? 600 : 1440}
-                    height={900}
-                  />
+                  {p.screens ? (
+                    <div className="case-phones-row">
+                      {p.screens.map((src, idx) => (
+                        <div key={src} className="case-phone-frame">
+                          <img
+                            src={src}
+                            alt={`Vista móvil ${idx + 1} de ${p.title}`}
+                            loading="lazy"
+                            decoding="async"
+                            width={390}
+                            height={844}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <img
+                      src={p.image}
+                      alt={`Captura de la web de ${p.title}`}
+                      loading="lazy"
+                      decoding="async"
+                      width={1440}
+                      height={900}
+                    />
+                  )}
                 </div>
 
                 <span className="case-chip">
