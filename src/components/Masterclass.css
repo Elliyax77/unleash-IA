@@ -124,6 +124,7 @@
   height: 7px;
   border-radius: 50%;
   background: var(--red-hot);
+  flex: none;
 }
 
 .mc-pass-cap {
@@ -142,12 +143,25 @@
 .mc-pass-col {
   padding: 1.35rem;
   display: grid;
-  gap: 0.35rem;
-  align-content: end;
+  gap: 0.4rem;
+  align-content: start;
 }
 
 .mc-pass-col--lead {
   border-right: 1px solid var(--line);
+}
+
+.mc-pass-mode {
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--paper);
+}
+
+.mc-pass-mode--sub {
+  color: #dcdce4;
 }
 
 .mc-pass-amount {

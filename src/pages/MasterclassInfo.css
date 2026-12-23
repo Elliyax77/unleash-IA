@@ -150,6 +150,7 @@
   height: 7px;
   border-radius: 50%;
   background: var(--red-hot);
+  flex: none;
 }
 
 .mci-pass-cap {
@@ -168,12 +169,25 @@
 .mci-pass-col {
   padding: 1.4rem 1.35rem;
   display: grid;
-  gap: 0.35rem;
-  align-content: end;
+  gap: 0.4rem;
+  align-content: start;
 }
 
 .mci-pass-col--lead {
   border-right: 1px solid var(--line);
+}
+
+.mci-pass-mode {
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: clamp(1.3rem, 2.1vw, 1.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--paper);
+}
+
+.mci-pass-mode--sub {
+  color: #dcdce4;
 }
 
 .mci-pass-amount {
@@ -374,6 +388,12 @@
   max-width: 48ch;
 }
 
+.mci-edition-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
 .mci-edition-photo {
   border-radius: var(--radius);
   overflow: hidden;
@@ -441,7 +461,11 @@
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
+  .mci-edition-actions {
+    width: 100%;
+  }
   .mci-edition-copy .btn {
+    flex: 1 1 100%;
     width: 100%;
   }
 }

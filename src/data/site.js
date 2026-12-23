@@ -19,23 +19,27 @@ export const WA_QUOTE = wa(
 );
 
 export const MASTERCLASS = {
-  // Hora de Venezuela (UTC-4)
-  startISO: '2026-12-14T16:00:00-04:00',
-  endISO: '2026-12-16T19:00:00-04:00',
-  dates: '14 y 16 de diciembre, 2026',
-  datesShort: '14 y 16 Dic',
+  // Cambia isOpen a true cuando exista una nueva fecha pública confirmada
+  isOpen: false,
+  startISO: '',
+  endISO: '',
+  dates: 'Próxima fecha por anunciar',
+  datesShort: 'Próxima edición',
   days: '2 sesiones',
-  schedule: '4:00 PM a 7:00 PM',
-  scheduleNote: '3 horas por sesión, 6 en total',
-  venue: 'Big Low Center, San Diego',
-  city: 'Valencia, Carabobo',
+  schedule: '6 horas prácticas',
+  scheduleNote: 'Divididas en 2 sesiones intensivas de 3 horas',
+  venue: 'Valencia, Carabobo',
+  city: 'En tu empresa o en nuestra sede presencial',
   price: 35,
   deposit: 5,
-  reserveUrl: wa(
-    'Hola! Quiero apartar mi cupo para la Masterclass de IA (14 y 16 de diciembre) con solo $5 USD.'
+  corporateUrl: wa(
+    'Hola! Me interesa cotizar una formación privada de Inteligencia Artificial para mi empresa o equipo de trabajo.'
   ),
-  nextEditionUrl: wa(
-    'Hola! Quiero que me avisen de la próxima edición de la Masterclass de IA.'
+  waitlistUrl: wa(
+    'Hola! Quiero anotarme en la lista prioritaria para que me avisen apenas abran la próxima fecha de la Masterclass de IA.'
+  ),
+  reserveUrl: wa(
+    'Hola! Quiero apartar mi cupo para la próxima Masterclass de IA.'
   ),
 };
 
@@ -108,10 +112,10 @@ export const SERVICES = [
     cta: 'Ver ejemplos',
   },
   {
-    title: 'Masterclass de IA',
-    text: 'Clases presenciales para dar el primer paso en inteligencia artificial. Grupos pequeños, práctica real, desde cero.',
+    title: 'Masterclass y formación en IA',
+    text: 'Capacitación presencial desde cero para equipos de trabajo, empresas o grupos reducidos con herramientas 100% gratuitas.',
     href: '#masterclass',
-    cta: 'Ver la masterclass',
+    cta: 'Ver formación',
   },
 ];
 

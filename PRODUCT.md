@@ -16,8 +16,7 @@ Unleash AI ("Soluciones con AI") es un estudio pequeño de Valencia, Venezuela, 
 
 ## Verdad del producto (no inventar)
 - WhatsApp: +58 424 498 0621 · Email: contacto@unleash.com · Instagram: @unleash_ia
-- Masterclass: 14 y 16 de diciembre de 2026, 4:00 a 7:00 PM, Big Low Center, San Diego (Valencia, Carabobo). Inversión $35 USD, se aparta con $5 USD.
-- 1ª edición realizada con cupos agotados.
+- Masterclass: Dos ediciones presenciales realizadas en Valencia con cupos agotados. Sin fecha grupal activa actualmente (`isOpen: false`): agenda abierta todo el año para formación privada de empresas/equipos y lista prioritaria para la 3ª edición abierta.
 - Promesas existentes: "Sin compromiso", "Respuesta en menos de 24h".
 
 ## Marca
