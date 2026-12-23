@@ -68,29 +68,51 @@ const Masterclass = () => (
 
           <FlipClock targetDate={MASTERCLASS.startISO} className="mc-clock" />
 
-          <Reveal className="mc-ticket" delay={0.08}>
-            <div className="mc-ticket-top">
-              <p className="mc-ticket-heading">
-                Aparta tu cupo con ${MASTERCLASS.deposit} USD
-              </p>
-              <p className="mc-ticket-total mono">Total ${MASTERCLASS.price} USD</p>
+          <Reveal className="mc-pass" delay={0.08}>
+            <div className="mc-pass-bar">
+              <span className="mc-pass-status">
+                <i aria-hidden="true" />
+                Inscripción presencial
+              </span>
+              <span className="mc-pass-cap mono">Cupos limitados</span>
             </div>
-            <p className="mc-ticket-note">
-              Congelas tu lugar hoy con ${MASTERCLASS.deposit} USD y abonas los $
-              {MASTERCLASS.price - MASTERCLASS.deposit} restantes el primer día de clase.
-              Cupos limitados para acompañar a cada asistente en vivo.
+
+            <div className="mc-pass-figures">
+              <div className="mc-pass-col mc-pass-col--lead">
+                <div className="mc-pass-amount">
+                  <span className="display">${MASTERCLASS.deposit}</span>
+                  <span className="mc-pass-cur mono">USD</span>
+                </div>
+                <p className="mc-pass-label">Reserva de cupo hoy</p>
+              </div>
+
+              <div className="mc-pass-col">
+                <div className="mc-pass-amount mc-pass-amount--sub">
+                  <span>${MASTERCLASS.price}</span>
+                  <span className="mc-pass-cur mono">USD</span>
+                </div>
+                <p className="mc-pass-label">
+                  Inversión total · ${MASTERCLASS.price - MASTERCLASS.deposit} el 1er día
+                </p>
+              </div>
+            </div>
+
+            <p className="mc-pass-note">
+              Aseguras tu lugar por WhatsApp con ${MASTERCLASS.deposit} USD y completas los $
+              {MASTERCLASS.price - MASTERCLASS.deposit} restantes al iniciar la primera sesión.
             </p>
-            <div className="mc-ticket-actions">
+
+            <div className="mc-pass-actions">
               <a
                 href={MASTERCLASS.reserveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn--ink btn--lg is-diagonal"
+                className="btn btn--lg is-diagonal"
               >
-                Apartar cupo por ${MASTERCLASS.deposit} <ArrowUpRight size={18} />
+                Reservar cupo — ${MASTERCLASS.deposit} USD <ArrowUpRight size={17} />
               </a>
-              <Link to="/masterclass-2" className="btn btn--ticket-ghost btn--lg">
-                Ver temario completo <ArrowRight size={18} />
+              <Link to="/masterclass-2" className="btn btn--ghost btn--lg">
+                Ver temario <ArrowRight size={17} />
               </Link>
             </div>
           </Reveal>

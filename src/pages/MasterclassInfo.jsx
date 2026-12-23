@@ -82,31 +82,53 @@ const MasterclassInfo = () => {
             </div>
 
             <Reveal className="mci-pass" delay={0.1}>
-              <div className="mci-pass-top">
-                <h2 className="mci-pass-title">
-                  Aparta hoy con ${MASTERCLASS.deposit} USD
-                </h2>
-                <span className="mci-pass-total mono">Inversión total: ${MASTERCLASS.price} USD</span>
+              <div className="mci-pass-bar">
+                <span className="mci-pass-status">
+                  <i aria-hidden="true" />
+                  Inscripción presencial
+                </span>
+                <span className="mci-pass-cap mono">Cupos limitados</span>
+              </div>
+
+              <div className="mci-pass-figures">
+                <div className="mci-pass-col mci-pass-col--lead">
+                  <div className="mci-pass-amount">
+                    <span className="display">${MASTERCLASS.deposit}</span>
+                    <span className="mci-pass-cur mono">USD</span>
+                  </div>
+                  <p className="mci-pass-label">Reserva de cupo hoy</p>
+                </div>
+
+                <div className="mci-pass-col">
+                  <div className="mci-pass-amount mci-pass-amount--sub">
+                    <span>${MASTERCLASS.price}</span>
+                    <span className="mci-pass-cur mono">USD</span>
+                  </div>
+                  <p className="mci-pass-label">
+                    Inversión total · ${MASTERCLASS.price - MASTERCLASS.deposit} el 1er día
+                  </p>
+                </div>
               </div>
 
               <p className="mci-pass-text">
                 Congelas tu cupo con ${MASTERCLASS.deposit} USD por WhatsApp y abonas los $
                 {MASTERCLASS.price - MASTERCLASS.deposit} restantes el primer día de clase.
-                Los cupos son estrictamente limitados para acompañar cada ejercicio en persona.
+                Grupos reducidos para acompañar cada ejercicio en persona.
               </p>
 
-              <a
-                href={MASTERCLASS.reserveUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn--ink btn--lg is-diagonal mci-pass-btn"
-              >
-                Apartar mi cupo por ${MASTERCLASS.deposit} USD <ArrowUpRight size={18} />
-              </a>
-
-              <p className="mci-pass-meta mono">
-                {MASTERCLASS.datesShort} · {MASTERCLASS.schedule} · {MASTERCLASS.venue}
-              </p>
+              <div className="mci-pass-cta-wrap">
+                <a
+                  href={MASTERCLASS.reserveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn--lg is-diagonal mci-pass-btn"
+                >
+                  Reservar mi cupo — ${MASTERCLASS.deposit} USD <ArrowUpRight size={17} />
+                </a>
+                <p className="mci-pass-meta mono">
+                  {MASTERCLASS.datesShort} · {MASTERCLASS.schedule} · {MASTERCLASS.venue}
+                </p>
+              </div>
             </Reveal>
           </div>
         </div>

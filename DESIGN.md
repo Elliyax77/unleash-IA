@@ -33,14 +33,14 @@ El isotipo de tres barras horizontales (la **E** de `UNLEASH`) funciona como ele
 ## Ritmo, Geometría y Elevación
 - **Contenedor (`.wrap`):** `max-width: 1320px`, margen lateral fluido `--gutter: clamp(1.25rem, 4vw, 3rem)`.
 - **Separación vertical (`--section`):** `clamp(5.5rem, 12vw, 10rem)`.
-- **Radios:** `--radius: 14px` para contenedores, fotografías y pases; `999px` para botones y controles tipo píldora.
+- **Radios:** `--radius: 14px` para contenedores y vitrinas, `10px` para el pase editorial de inscripción (`.mc-pass` / `.mci-pass` con filete superior carmesí de `2px`), y `6px` arquitectónico para todos los botones (`.btn`, cero píldoras infladas `999px`).
 - **Elevación única:** Cada elemento declara su separación por borde (`1px solid var(--line)`) **o** por sombra con desplazamiento vertical suave (en capturas sobre papel), nunca ambos a la vez ni halos de color sin desplazamiento.
 
 ## Movimiento e Interacción
-- **Curva maestra (`--ease-out`):** `cubic-bezier(0.16, 1, 0.3, 1)` (salida exponencial rápida y asentamiento limpio).
+- **Curva maestra (`--ease-out`):** `cubic-bezier(0.23, 1, 0.32, 1)` (curva de respuesta rápida estilo Emil Kowalski, con transiciones de UI por debajo de `250ms`).
 - **Momento de autor (Hero):** Entrada en máscara línea por línea (`y: 108% -> 0%`) acompañada del despliegue horizontal escalonado de las tres barras rojas (`scaleX: 0 -> 1`).
 - **Microinteracciones funcionales:**
+  - Botones primarios (`.btn`): fondo papel `#f4f4f6` con tinta `#050507` para contraste máximo sobre el fondo oscuro/carmesí; en `:hover` despliegan una cortina carmesí (`scaleY(0 -> 1)` en `240ms`) invirtiendo el texto a `#ffffff`, y en `:active` responden con `scale(0.97)` en `140ms`.
   - Filas de `Servicios`: cortina roja (`scaleY`) que nace desde la base al pasar el cursor, desplazando el título con suavidad.
-  - Botones: respuesta táctil `scale(0.97)` en `:active` y desplazamiento direccional del ícono en dispositivos con puntero (`@media (hover: hover)`).
   - Menú móvil: apertura a pantalla completa con `clip-path` y transformación de las 3 barras del isotipo en `X`.
 - **Accesibilidad:** Respeto completo a `prefers-reduced-motion: reduce`, foco de teclado visible (`2px solid var(--red-hot)`), áreas táctiles mínimas de `48px`–`60px` y bloqueo horizontal estricto (`overflow-x: clip`) en móviles.

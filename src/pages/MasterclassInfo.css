@@ -115,46 +115,108 @@
   color: var(--muted);
 }
 
-/* ---------- Tarjeta de reserva ---------- */
+/* ---------- Pase arquitectónico de reserva ---------- */
 
 .mci-pass {
-  background: radial-gradient(125% 130% at 0% 0%, #e8000c 0%, #b80004 56%, #750008 100%);
-  color: #ffffff;
-  border-radius: var(--radius);
-  padding: clamp(1.75rem, 3.8vw, 2.5rem);
+  background: rgba(10, 9, 13, 0.86);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--red-hot);
+  border-radius: 10px;
+  overflow: hidden;
   display: grid;
-  gap: 1.25rem;
 }
 
-.mci-pass-top {
+.mci-pass-bar {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.35rem;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.mci-pass-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.mci-pass-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red-hot);
+}
+
+.mci-pass-cap {
+  font-size: 0.75rem;
+  color: var(--muted);
+  white-space: nowrap;
+  flex: none;
+}
+
+.mci-pass-figures {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  border-bottom: 1px solid var(--line);
+}
+
+.mci-pass-col {
+  padding: 1.4rem 1.35rem;
+  display: grid;
+  gap: 0.35rem;
+  align-content: end;
+}
+
+.mci-pass-col--lead {
+  border-right: 1px solid var(--line);
+}
+
+.mci-pass-amount {
+  display: flex;
   align-items: baseline;
-  gap: 0.75rem;
+  gap: 0.4rem;
+  font-size: clamp(2.4rem, 4vw, 3.2rem);
+  line-height: 0.95;
+  color: var(--paper);
 }
 
-.mci-pass-title {
-  font-stretch: 115%;
-  font-size: clamp(1.65rem, 3vw, 2.35rem);
-  line-height: 1.05;
+.mci-pass-amount--sub {
+  font-size: clamp(1.7rem, 2.6vw, 2.15rem);
+  font-weight: 700;
   letter-spacing: -0.025em;
-  color: #ffffff;
+  color: #d4d4dc;
 }
 
-.mci-pass-total {
-  font-size: 0.875rem;
+.mci-pass-cur {
+  font-size: 0.8125rem;
   font-weight: 500;
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  background: rgba(5, 5, 5, 0.3);
-  color: #fff2f2;
+  color: var(--muted);
+}
+
+.mci-pass-label {
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.35;
 }
 
 .mci-pass-text {
-  font-size: 1rem;
+  padding: 1.15rem 1.35rem;
+  font-size: 0.9375rem;
   line-height: 1.55;
-  color: #ffe6e6;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+
+.mci-pass-cta-wrap {
+  padding: 1.2rem 1.35rem;
+  display: grid;
+  gap: 0.85rem;
+  background: rgba(5, 5, 8, 0.45);
 }
 
 .mci-pass-btn {
@@ -162,10 +224,9 @@
 }
 
 .mci-pass-meta {
-  font-size: 0.8125rem;
-  color: #ffd9d9;
-  padding-top: 0.5rem;
-  border-top: 1px solid rgba(255, 240, 240, 0.25);
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: center;
 }
 
 /* ---------- Programa sobre escenario oscuro traslúcido ---------- */
@@ -373,6 +434,13 @@
 }
 
 @media (max-width: 599px) {
+  .mci-pass-figures {
+    grid-template-columns: 1fr;
+  }
+  .mci-pass-col--lead {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
   .mci-edition-copy .btn {
     width: 100%;
   }

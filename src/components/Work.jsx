@@ -64,7 +64,7 @@ const Work = () => (
               <p className="case-category">{p.category}</p>
               <p className="case-text">{p.text}</p>
               <a href={p.url} target="_blank" rel="noreferrer" className="btn btn--ghost is-diagonal case-cta">
-                Abrir {p.domain} <ArrowUpRight size={16} />
+                Ver proyecto en vivo <ArrowUpRight size={16} />
               </a>
             </div>
           </Reveal>

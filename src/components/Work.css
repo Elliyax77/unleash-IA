@@ -163,17 +163,17 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.6rem 1.05rem;
-  border-radius: 999px;
-  background: var(--red);
-  color: #ffffff;
-  font-size: 0.875rem;
-  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  background: var(--paper);
+  color: #050507;
+  font-size: 0.84rem;
+  font-weight: 650;
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(6px);
   transition:
-    opacity 0.35s var(--ease-out),
-    transform 0.5s var(--ease-out);
+    opacity 220ms var(--ease-out),
+    transform 260ms var(--ease-out);
 }
 
 @media (hover: hover) {
@@ -225,9 +225,9 @@
 .case-cta {
   justify-self: start;
   margin-top: 0.35rem;
-  min-height: 46px;
-  padding: 0 1.25rem;
-  font-size: 0.9375rem;
+  min-height: 44px;
+  padding: 0 1.2rem;
+  font-size: 0.9rem;
 }
 
 @media (min-width: 900px) {

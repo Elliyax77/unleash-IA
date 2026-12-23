@@ -32,9 +32,9 @@
   --radius: 14px;
   --nav-h: 72px;
 
-  /* Movimiento */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Movimiento (Emil Kowalski strong curves) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
   /* Alias heredados (CookieBanner / LegalModals) */
   --accent-red: var(--red);
@@ -167,35 +167,53 @@ html {
   white-space: nowrap;
 }
 
-/* ---------- Botones ---------- */
+/* ---------- Botones (Arquitectónicos de estudio, cero píldoras IA) ---------- */
 
 .btn {
-  --btn-bg: var(--red);
-  --btn-fg: var(--paper);
-  --btn-bd: rgba(255, 255, 255, 0.24);
+  --btn-bg: var(--paper);
+  --btn-fg: #050507;
+  --btn-bd: var(--paper);
+  --btn-wipe: var(--red);
+  --btn-hover-fg: #ffffff;
+  --btn-hover-bd: var(--red-hot);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  min-height: 52px;
-  padding: 0 1.5rem;
-  border-radius: 999px;
+  gap: 0.65rem;
+  min-height: 46px;
+  padding: 0 1.35rem;
+  border-radius: 6px;
   border: 1px solid var(--btn-bd);
-  background: var(--btn-bg);
+  background-color: var(--btn-bg);
   color: var(--btn-fg);
-  font-weight: 600;
-  font-size: 1rem;
-  letter-spacing: -0.005em;
+  font-weight: 650;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   transition:
-    background-color 0.25s var(--ease-out),
-    border-color 0.25s var(--ease-out),
-    color 0.25s var(--ease-out),
-    transform 0.16s var(--ease-out);
+    color 220ms var(--ease-out),
+    border-color 220ms var(--ease-out),
+    background-color 220ms var(--ease-out),
+    transform 140ms var(--ease-out);
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--btn-wipe);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 240ms var(--ease-out);
 }
 
 .btn svg {
-  transition: transform 0.35s var(--ease-out);
+  flex: none;
+  transition: transform 220ms var(--ease-out);
 }
 
 .btn:active {
@@ -204,60 +222,51 @@ html {
 
 @media (hover: hover) {
   .btn:hover {
-    --btn-bg: var(--red-hot);
-    --btn-bd: var(--red-hot);
+    color: var(--btn-hover-fg);
+    border-color: var(--btn-hover-bd);
+  }
+  .btn:hover::before {
+    transform: scaleY(1);
   }
   .btn:hover svg {
     transform: translateX(3px);
   }
   .btn.is-diagonal:hover svg {
-    transform: translate(2px, -2px);
+    transform: translate(2.5px, -2.5px);
   }
 }
 
 .btn--ghost {
-  --btn-bg: rgba(10, 10, 14, 0.48);
+  --btn-bg: rgba(9, 9, 13, 0.88);
   --btn-fg: var(--paper);
-  --btn-bd: var(--line-strong);
-}
-
-@media (hover: hover) {
-  .btn--ghost:hover {
-    --btn-bg: rgba(20, 20, 26, 0.72);
-    --btn-bd: var(--paper);
-  }
+  --btn-bd: rgba(244, 244, 246, 0.24);
+  --btn-wipe: rgba(244, 244, 246, 0.1);
+  --btn-hover-fg: #ffffff;
+  --btn-hover-bd: rgba(244, 244, 246, 0.68);
 }
 
 .btn--ink {
-  --btn-bg: var(--ink);
+  --btn-bg: #08080b;
   --btn-fg: var(--paper);
-  --btn-bd: var(--ink);
-}
-
-@media (hover: hover) {
-  .btn--ink:hover {
-    --btn-bg: #1d1d1d;
-    --btn-bd: #1d1d1d;
-  }
+  --btn-bd: rgba(244, 244, 246, 0.22);
+  --btn-wipe: var(--red);
+  --btn-hover-fg: #ffffff;
+  --btn-hover-bd: var(--red-hot);
 }
 
 .btn--outline-ink {
   --btn-bg: transparent;
   --btn-fg: var(--ink);
   --btn-bd: rgba(5, 5, 5, 0.45);
-}
-
-@media (hover: hover) {
-  .btn--outline-ink:hover {
-    --btn-bg: transparent;
-    --btn-bd: var(--ink);
-  }
+  --btn-wipe: var(--ink);
+  --btn-hover-fg: var(--paper);
+  --btn-hover-bd: var(--ink);
 }
 
 .btn--lg {
-  min-height: 60px;
-  padding: 0 1.9rem;
-  font-size: 1.0625rem;
+  min-height: 50px;
+  padding: 0 1.55rem;
+  font-size: 0.96875rem;
 }
 
 /* ---------- Enlace con subrayado ---------- */
