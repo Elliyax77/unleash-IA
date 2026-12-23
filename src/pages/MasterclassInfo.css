@@ -5,6 +5,12 @@
 .mci-hero {
   padding-top: clamp(2rem, 5vw, 3.5rem);
   padding-bottom: var(--section);
+  background: linear-gradient(
+    180deg,
+    rgba(6, 5, 8, 0.25) 0%,
+    rgba(8, 5, 8, 0.62) 100%
+  );
+  border-bottom: 1px solid var(--line);
 }
 
 .mci-back {
@@ -44,7 +50,7 @@
 }
 
 .mci-lede {
-  color: var(--muted);
+  color: #d4d4dc;
   font-size: clamp(1.0625rem, 0.5vw + 0.95rem, 1.25rem);
   max-width: 52ch;
 }
@@ -61,14 +67,21 @@
 }
 
 .mci-specs {
-  border-top: 1px solid var(--line);
+  background: rgba(10, 9, 13, 0.7);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.2rem 1.35rem;
 }
 
 .mci-spec {
   display: grid;
   gap: 0.35rem;
-  padding: 1.15rem 0;
+  padding: 1.1rem 0;
   border-bottom: 1px solid var(--line);
+}
+
+.mci-spec:last-child {
+  border-bottom: 0;
 }
 
 .mci-spec-term {
@@ -105,7 +118,7 @@
 /* ---------- Tarjeta de reserva ---------- */
 
 .mci-pass {
-  background: var(--red);
+  background: radial-gradient(125% 130% at 0% 0%, #e8000c 0%, #b80004 56%, #750008 100%);
   color: #ffffff;
   border-radius: var(--radius);
   padding: clamp(1.75rem, 3.8vw, 2.5rem);
@@ -134,7 +147,7 @@
   font-weight: 500;
   padding: 0.3rem 0.75rem;
   border-radius: 999px;
-  background: rgba(5, 5, 5, 0.28);
+  background: rgba(5, 5, 5, 0.3);
   color: #fff2f2;
 }
 
@@ -155,17 +168,17 @@
   border-top: 1px solid rgba(255, 240, 240, 0.25);
 }
 
-/* ---------- Programa (superficie papel) ---------- */
+/* ---------- Programa sobre escenario oscuro traslúcido ---------- */
 
 .mci-program {
-  background: var(--paper);
-  color: var(--ink);
   padding-block: var(--section);
-}
-
-.mci-program ::selection {
-  background: var(--ink);
-  color: var(--paper);
+  background: linear-gradient(
+    180deg,
+    rgba(10, 4, 7, 0.48) 0%,
+    rgba(18, 3, 7, 0.62) 50%,
+    rgba(8, 4, 7, 0.52) 100%
+  );
+  border-bottom: 1px solid var(--line);
 }
 
 .mci-section-head {
@@ -178,58 +191,66 @@
   font-size: clamp(2.35rem, 5.8vw, 4.75rem);
 }
 
-.mci-section-intro {
+.mci-section-intro,
+.mci-section-intro--ink {
   color: var(--muted);
   font-size: clamp(1.0625rem, 0.5vw + 0.95rem, 1.25rem);
   max-width: 50ch;
 }
 
-.mci-section-intro--ink {
-  color: var(--muted-paper);
-}
-
 .mci-modules {
   list-style: none;
   display: grid;
-  border-top: 1px solid var(--line-ink);
+  gap: 1.25rem;
 }
 
 .mci-module {
   display: grid;
-  grid-template-columns: 3rem 1fr;
+  grid-template-columns: 2.75rem 1fr;
   gap: 1rem;
-  padding: clamp(1.65rem, 3.2vw, 2.35rem) 0;
-  border-bottom: 1px solid var(--line-ink);
+  padding: clamp(1.5rem, 3vw, 2rem);
+  background: rgba(11, 10, 14, 0.72);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.35s var(--ease-out), background-color 0.35s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .mci-module:hover {
+    border-color: rgba(255, 70, 70, 0.45);
+    background: rgba(18, 10, 14, 0.84);
+  }
 }
 
 .mci-module-num {
   font-size: 0.9375rem;
   font-weight: 500;
-  color: var(--red-deep);
-  padding-top: 0.25rem;
+  color: var(--red-text);
+  padding-top: 0.2rem;
 }
 
 .mci-module-body {
   display: grid;
-  gap: 0.55rem;
+  gap: 0.5rem;
   align-content: start;
 }
 
 .mci-module-title {
   font-stretch: 110%;
-  font-size: clamp(1.45rem, 2.4vw, 2rem);
-  line-height: 1.05;
+  font-size: clamp(1.4rem, 2.3vw, 1.85rem);
+  line-height: 1.08;
   letter-spacing: -0.025em;
+  color: var(--paper);
 }
 
 .mci-module-tag {
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--red-deep);
+  color: var(--red-text);
 }
 
 .mci-module-text {
-  color: var(--muted-paper);
+  color: var(--muted);
   max-width: 52ch;
 }
 
@@ -237,19 +258,22 @@
 
 .mci-details {
   padding-block: var(--section);
+  background: rgba(6, 5, 8, 0.54);
   border-bottom: 1px solid var(--line);
 }
 
 .mci-reqs {
   list-style: none;
   display: grid;
-  gap: 2rem;
+  gap: 1.25rem;
   margin-bottom: clamp(4.5rem, 9vw, 7.5rem);
 }
 
 .mci-req {
-  padding-top: 1.35rem;
-  border-top: 1px solid var(--line-strong);
+  padding: 1.5rem;
+  background: rgba(11, 10, 14, 0.7);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   display: grid;
   gap: 0.65rem;
   align-content: start;
@@ -257,7 +281,7 @@
 
 .mci-req-title {
   font-stretch: 108%;
-  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
   line-height: 1.1;
 }
 
@@ -293,7 +317,7 @@
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--line);
-  background: var(--ink-2);
+  background: rgba(11, 10, 14, 0.8);
 }
 
 .mci-edition-photo img {
@@ -337,11 +361,11 @@
   }
   .mci-modules {
     grid-template-columns: repeat(2, 1fr);
-    column-gap: clamp(2.5rem, 5vw, 4.5rem);
+    gap: 1.35rem;
   }
   .mci-reqs {
     grid-template-columns: repeat(3, 1fr);
-    gap: clamp(2rem, 4vw, 3.5rem);
+    gap: 1.35rem;
   }
   .mci-edition {
     grid-template-columns: 0.95fr 1.05fr;

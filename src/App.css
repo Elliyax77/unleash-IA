@@ -1,9 +1,13 @@
-/* Limpiamos el CSS por defecto de Vite */
-
 .app-container {
+  position: relative;
   isolation: isolate;
   overflow-x: clip;
   max-width: 100%;
   width: 100%;
+  min-height: 100vh;
 }
 
+.app-foreground {
+  position: relative;
+  z-index: 2;
+}

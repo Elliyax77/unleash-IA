@@ -1,5 +1,12 @@
 .services {
   padding-block: var(--section);
+  background: linear-gradient(
+    180deg,
+    rgba(6, 5, 8, 0.72) 0%,
+    rgba(8, 5, 8, 0.54) 50%,
+    rgba(6, 5, 8, 0.74) 100%
+  );
+  border-bottom: 1px solid var(--line);
 }
 
 .services-head {
@@ -20,36 +27,42 @@
 
 .services-list {
   list-style: none;
-  border-bottom: 1px solid var(--line);
+  background: rgba(10, 9, 13, 0.62);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.services-list > li + li {
+  border-top: 1px solid var(--line);
 }
 
 .service-row {
   position: relative;
   display: grid;
   gap: 0.9rem;
-  padding: clamp(1.75rem, 3.5vw, 2.75rem) 0;
-  border-top: 1px solid var(--line);
+  padding: clamp(1.75rem, 3.5vw, 2.65rem) clamp(1.35rem, 3vw, 2.25rem);
   isolation: isolate;
 }
 
-/* Relleno rojo que sube al pasar el cursor */
+/* Cortina carmesí dimensional que sube al pasar el cursor */
 .service-row::before {
   content: '';
   position: absolute;
-  inset: -1px calc(var(--gutter) * -1) 0;
-  background: var(--red);
+  inset: 0;
+  background: linear-gradient(90deg, var(--red) 0%, #9e0008 100%);
   z-index: -1;
   transform: scaleY(0);
   transform-origin: bottom;
-  transition: transform 0.6s var(--ease-out);
+  transition: transform 0.55s var(--ease-out);
 }
 
 .service-title {
   font-stretch: 112%;
-  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+  font-size: clamp(1.75rem, 3.5vw, 3.1rem);
   line-height: 1;
   letter-spacing: -0.03em;
-  transition: transform 0.6s var(--ease-out);
+  transition: transform 0.55s var(--ease-out);
 }
 
 .service-text {
@@ -68,7 +81,7 @@
 }
 
 .service-cta svg {
-  color: var(--red);
+  color: var(--red-hot);
   transition:
     transform 0.5s var(--ease-out),
     color 0.3s;
@@ -79,13 +92,13 @@
     transform: scaleY(1);
   }
   .service-row:hover .service-title {
-    transform: translateX(0.35em);
+    transform: translateX(0.3em);
   }
   .service-row:hover .service-text {
-    color: rgba(240, 240, 240, 0.88);
+    color: #fff0f0;
   }
   .service-row:hover .service-cta svg {
-    color: var(--paper);
+    color: #ffffff;
     transform: translateX(6px);
   }
 }
@@ -102,7 +115,7 @@
   .service-row {
     grid-template-columns: 1.15fr 1fr 11rem;
     align-items: center;
-    gap: 3rem;
+    gap: 2.5rem;
   }
   .service-cta {
     justify-self: end;

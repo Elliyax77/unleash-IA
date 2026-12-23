@@ -1,6 +1,12 @@
 .mc {
   padding-block: var(--section);
   border-bottom: 1px solid var(--line);
+  background: linear-gradient(
+    180deg,
+    rgba(6, 5, 8, 0.56) 0%,
+    rgba(10, 4, 7, 0.42) 50%,
+    rgba(6, 5, 8, 0.64) 100%
+  );
 }
 
 .mc-head {
@@ -35,14 +41,21 @@
 /* ---------- Tabla de datos ---------- */
 
 .mc-specs {
-  border-top: 1px solid var(--line);
+  background: rgba(10, 9, 13, 0.68);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.2rem 1.35rem;
 }
 
 .mc-spec {
   display: grid;
   gap: 0.35rem;
-  padding: 1.15rem 0;
+  padding: 1.1rem 0;
   border-bottom: 1px solid var(--line);
+}
+
+.mc-spec:last-child {
+  border-bottom: 0;
 }
 
 .mc-spec-term {
@@ -79,7 +92,7 @@
 /* ---------- Pase de reserva (superficie roja, texto tintado cálido) ---------- */
 
 .mc-ticket {
-  background: var(--red);
+  background: radial-gradient(125% 130% at 0% 0%, #e8000c 0%, #b80004 56%, #750008 100%);
   color: #ffffff;
   border-radius: var(--radius);
   padding: clamp(1.5rem, 3.5vw, 2.25rem);
@@ -175,6 +188,10 @@
 .mc-syllabus {
   display: grid;
   gap: 1.15rem;
+  background: rgba(10, 9, 13, 0.68);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.35rem;
 }
 
 .mc-syllabus-head {

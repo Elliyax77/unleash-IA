@@ -1,0 +1,18 @@
+.backdrop-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  /* Respaldo rico si WebGL está deshabilitado */
+  background:
+    radial-gradient(ellipse 80% 55% at 76% 24%, rgba(201, 0, 0, 0.42), transparent 68%),
+    radial-gradient(ellipse 70% 50% at 18% 78%, rgba(158, 0, 0, 0.34), transparent 65%),
+    #050505;
+}
+
+.backdrop-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}

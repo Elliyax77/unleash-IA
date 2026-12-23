@@ -9,15 +9,16 @@
   --ink: #050505;
   --ink-2: #0e0e0e;
   --ink-3: #161616;
-  --paper: #f0f0f0;
-  --paper-2: #e2e2e2;
-  --muted: #a0a0a0;
+  --paper: #f4f4f6;
+  --paper-2: #e2e2e6;
+  --muted: #b8b8c0;
   --muted-paper: #4d4d4d;
   --red: #c90000;
   --red-deep: #9e0000;
-  --red-hot: #ff1a1a;
-  --line: rgba(240, 240, 240, 0.14);
-  --line-strong: rgba(240, 240, 240, 0.32);
+  --red-hot: #ff2424;
+  --red-text: #ff4747;
+  --line: rgba(244, 244, 246, 0.16);
+  --line-strong: rgba(244, 244, 246, 0.36);
   --line-ink: rgba(5, 5, 5, 0.16);
 
   /* Tipografía */
@@ -171,7 +172,7 @@ html {
 .btn {
   --btn-bg: var(--red);
   --btn-fg: var(--paper);
-  --btn-bd: var(--red);
+  --btn-bd: rgba(255, 255, 255, 0.24);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -215,14 +216,14 @@ html {
 }
 
 .btn--ghost {
-  --btn-bg: transparent;
+  --btn-bg: rgba(10, 10, 14, 0.48);
   --btn-fg: var(--paper);
   --btn-bd: var(--line-strong);
 }
 
 @media (hover: hover) {
   .btn--ghost:hover {
-    --btn-bg: transparent;
+    --btn-bg: rgba(20, 20, 26, 0.72);
     --btn-bd: var(--paper);
   }
 }

@@ -24,32 +24,47 @@ const Work = () => (
             key={p.title}
             className={`case ${i % 2 ? 'case--flip' : ''} ${p.portrait ? 'case--portrait' : ''}`}
           >
-            <a
-              href={p.url}
-              target="_blank"
-              rel="noreferrer"
-              className="case-media"
-              aria-label={`Visitar ${p.title}`}
-            >
-              <img
-                src={p.image}
-                alt={`Captura de la web de ${p.title}`}
-                loading="lazy"
-                decoding="async"
-                width={p.portrait ? 600 : 1440}
-                height={900}
-              />
-              <span className="case-chip">
-                Visitar sitio <ArrowUpRight size={16} />
-              </span>
-            </a>
+            <div className="case-stage">
+              <a
+                href={p.url}
+                target="_blank"
+                rel="noreferrer"
+                className="case-media"
+                aria-label={`Visitar ${p.title}`}
+              >
+                <div className="case-chrome" aria-hidden="true">
+                  <span className="case-dots">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span className="case-url mono">{p.domain}</span>
+                  <span className="case-live mono">EN LÍNEA</span>
+                </div>
+
+                <div className="case-viewport">
+                  <img
+                    src={p.image}
+                    alt={`Captura de la web de ${p.title}`}
+                    loading="lazy"
+                    decoding="async"
+                    width={p.portrait ? 600 : 1440}
+                    height={900}
+                  />
+                </div>
+
+                <span className="case-chip">
+                  Visitar sitio <ArrowUpRight size={16} />
+                </span>
+              </a>
+            </div>
 
             <div className="case-body">
               <h3 className="display case-title">{p.title}</h3>
               <p className="case-category">{p.category}</p>
               <p className="case-text">{p.text}</p>
-              <a href={p.url} target="_blank" rel="noreferrer" className="link-line case-link">
-                {p.domain} <ArrowUpRight size={16} />
+              <a href={p.url} target="_blank" rel="noreferrer" className="btn btn--ghost is-diagonal case-cta">
+                Abrir {p.domain} <ArrowUpRight size={16} />
               </a>
             </div>
           </Reveal>

@@ -1,7 +1,7 @@
 # DESIGN — Unleash AI
 
 ## Dirección visual
-Editorial suizo de estudio digital: contraste tipográfico extremo, retículas limpias con líneas divisorias de `1px`, alternancia deliberada entre superficies de tinta negra (`#050505`), papel claro (`#f0f0f0`) y bloques de señal roja (`#c90000`). Cero gradientes neón, cero esferas difuminadas ("auroras"), cero tarjetas de vidrio decorativas y cero íconos genéricos en cajas.
+Editorial suizo de estudio digital sobre un **escenario lumínico vivo en WebGL (`BackdropShader.jsx`)**: ondas volumétricas de seda carmesí (`#520005` → `#d10004` → crestas escarlata `#ff2917`) que reaccionan con inercia al puntero y al desplazamiento, iluminando a su paso una retícula arquitectónica de precisión sobre fondo obsidiana (`#050506`). Ninguna sección usa muros de color sólido plano: los bloques flotan sobre velos ahumados traslúcidos, vitrinas de navegador con contraluz carmesí y pases de reserva con profundidad radial.
 
 El isotipo de tres barras horizontales (la **E** de `UNLEASH`) funciona como elemento estructural vivo: aparece integrado a escala monumental en el titular del Hero, separa la cinta en movimiento y se transforma en el botón de menú móvil.
 

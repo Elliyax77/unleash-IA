@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import BackdropShader from './components/BackdropShader';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -15,17 +16,20 @@ function App() {
   return (
     <Router>
       <div className="app-container">
-        <Navbar />
-        <main>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/masterclass-2" element={<MasterclassInfo />} />
-          </Routes>
-        </main>
-        <Footer
-          onOpenLegal={setActiveLegalDoc}
-          onOpenCookieSettings={() => setForceCookieSettings(true)}
-        />
+        <BackdropShader />
+        <div className="app-foreground">
+          <Navbar />
+          <main>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/masterclass-2" element={<MasterclassInfo />} />
+            </Routes>
+          </main>
+          <Footer
+            onOpenLegal={setActiveLegalDoc}
+            onOpenCookieSettings={() => setForceCookieSettings(true)}
+          />
+        </div>
 
         <LegalModals
           activeLegalDoc={activeLegalDoc}
