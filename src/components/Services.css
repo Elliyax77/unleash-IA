@@ -2,8 +2,8 @@
   padding-block: var(--section);
   background: linear-gradient(
     180deg,
-    rgba(6, 5, 8, 0.72) 0%,
-    rgba(8, 5, 8, 0.54) 50%,
+    rgba(6, 5, 8, 0) 0%,
+    rgba(8, 5, 8, 0.54) 28%,
     rgba(6, 5, 8, 0.74) 100%
   );
   border-bottom: 1px solid var(--line);

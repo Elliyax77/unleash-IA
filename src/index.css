@@ -288,9 +288,9 @@ html {
   html {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
+  *:not(.ai-carousel-track),
+  *:not(.ai-carousel-track)::before,
+  *:not(.ai-carousel-track)::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
