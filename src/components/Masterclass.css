@@ -1,467 +1,255 @@
-.masterclass {
-  padding: 100px 0;
-  position: relative;
+.mc {
+  padding-block: var(--section);
+  border-bottom: 1px solid var(--line);
 }
 
-.masterclass::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(201, 0, 0, 0.05) 0%, rgba(201, 0, 0, 0) 70%);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.masterclass-grid {
+.mc-head {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: center;
-}
-
-.mc-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: clamp(3rem, 7vw, 5.5rem);
 }
 
 .mc-title {
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  margin-bottom: 1.5rem;
-  line-height: 1.2;
+  font-size: clamp(2.4rem, 6vw, 5.25rem);
+  line-height: 0.99;
 }
 
-.mc-description {
-  color: var(--text-muted);
-  font-size: 1.1rem;
-  line-height: 1.7;
-  margin-bottom: 2.5rem;
+.mc-intro {
+  color: var(--muted);
+  font-size: clamp(1.0625rem, 0.5vw + 0.95rem, 1.25rem);
+  max-width: 48ch;
 }
 
-.mc-details {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  margin-bottom: 3rem;
-}
-
-.mc-detail-item {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-}
-
-.mc-detail-item h4 {
-  font-size: 1.1rem;
-  margin-bottom: 0.2rem;
-  color: var(--text-main);
-}
-
-.mc-detail-item p {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-}
-
-.mc-btn {
-  padding: 1.2rem 2.5rem;
-  font-size: 1.1rem;
-}
-
-/* Preview Card Styles */
-.mc-preview-wrapper {
-  padding: 3rem;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  overflow: hidden;
-  border-radius: 20px;
-}
-
-.mc-preview-wrapper::before {
-  content: '';
-  position: absolute;
-  top: -50px;
-  right: -50px;
-  width: 150px;
-  height: 150px;
-  background: rgba(201, 0, 0, 0.2);
-  filter: blur(40px);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.preview-badge-container {
-  margin-bottom: 1.5rem;
-}
-
-.preview-badge {
-  display: inline-block;
-  padding: 0.35rem 0.9rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--accent-red);
-  background: rgba(201, 0, 0, 0.12);
-  border: 1px solid rgba(201, 0, 0, 0.3);
-  border-radius: 50px;
-}
-
-.preview-title {
-  font-size: 1.6rem;
-  margin-bottom: 2rem;
-  color: #fff;
-  line-height: 1.3;
-}
-
-.preview-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  margin-bottom: 2.5rem;
-}
-
-.preview-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: #d8d8d8;
-}
-
-.preview-list li svg {
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.preview-footer {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--text-muted);
-  font-size: 0.9rem;
-}
-
-/* Legacy Timer Styles (kept for backward compatibility) */
-.mc-timer-wrapper {
-  padding: 3rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.mc-timer-wrapper::before {
-  content: '';
-  position: absolute;
-  top: -50px;
-  right: -50px;
-  width: 150px;
-  height: 150px;
-  background: rgba(201, 0, 0, 0.2);
-  filter: blur(40px);
-  border-radius: 50%;
-}
-
-.timer-title {
-  font-size: 1.5rem;
-  margin-bottom: 2.5rem;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: var(--text-muted);
-}
-
-.timer-grid {
+.mc-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-  width: 100%;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
 }
 
-.timer-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: rgba(0, 0, 0, 0.3);
-  padding: 1.5rem 0.5rem;
-  border-radius: 12px;
-  border: 1px solid rgba(201, 0, 0, 0.2);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
+.mc-left,
+.mc-right {
+  display: grid;
+  gap: 2rem;
 }
 
-.timer-box:hover {
-  transform: translateY(-5px);
-  border-color: rgba(201, 0, 0, 0.5);
-  box-shadow: 0 10px 30px rgba(201, 0, 0, 0.15);
+/* ---------- Tabla de datos ---------- */
+
+.mc-specs {
+  border-top: 1px solid var(--line);
 }
 
-.timer-value {
-  font-family: var(--font-heading);
-  font-size: 2.5rem;
-  font-weight: 800;
-  color: #fff;
-  line-height: 1;
-  margin-bottom: 0.5rem;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+.mc-spec {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.timer-label {
-  font-size: 0.75rem;
-  color: var(--accent-red);
-  font-weight: 600;
-  letter-spacing: 1px;
-}
-
-.timer-footer {
-  margin-top: 3rem;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-}
-
-@media (max-width: 992px) {
-  .masterclass-grid {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-  }
-  .timer-grid {
-    gap: 1rem;
-  }
-}
-
-@media (max-width: 576px) {
-  .mc-timer-wrapper {
-    padding: 2rem 1rem;
-  }
-  .timer-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-  }
-  .timer-value {
-    font-size: 2rem;
-  }
-}
-
-/* Ajustes específicos para el FlipClock dentro de la página principal para que no desborde la cuadrícula */
-.mc-home-clock {
-  gap: 8px !important;
-  margin: 1rem 0 !important;
-}
-
-.mc-home-clock .flip-card {
-  width: 70px !important;
-  height: 90px !important;
-  border-radius: 8px !important;
-}
-
-.mc-home-clock .flip-digit {
-  font-size: 3rem !important;
-}
-
-.mc-home-clock .flip-separator {
-  font-size: 2.5rem !important;
-  margin-top: -20px !important;
-}
-
-.mc-home-clock .flip-label {
-  font-size: 0.7rem !important;
-  letter-spacing: 1.5px !important;
-}
-
-@media (max-width: 480px) {
-  .mc-home-clock {
-    gap: 4px !important;
-  }
-  .mc-home-clock .flip-card {
-    width: 50px !important;
-    height: 65px !important;
-  }
-  .mc-home-clock .flip-digit {
-    font-size: 2.2rem !important;
-  }
-  .mc-home-clock .flip-separator {
-    font-size: 1.8rem !important;
-  }
-  .mc-home-clock .flip-label {
-    font-size: 0.5rem !important;
-  }
-}
-
-/* ============================================================== */
-/* MC PRICE HIGHLIGHT BANNER & CTA                                */
-/* ============================================================== */
-
-.mc-price-highlight-banner {
-  background: linear-gradient(135deg, rgba(255, 149, 0, 0.12) 0%, rgba(201, 0, 0, 0.15) 100%);
-  border: 1.5px solid rgba(255, 149, 0, 0.45);
-  border-radius: 18px;
-  padding: 1.5rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 149, 0, 0.15);
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-}
-
-.mc-banner-top-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.75rem;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.badge-reserve-promo {
+.mc-spec-term {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: rgba(255, 149, 0, 0.2);
-  border: 1px solid rgba(255, 149, 0, 0.5);
-  color: #FFAA00;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
-  text-transform: uppercase;
+  gap: 0.55rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
 }
 
-.mc-total-tag {
-  font-size: 0.85rem;
-  color: #D1D5DB;
-  font-weight: 700;
+.mc-spec-term svg {
+  color: var(--red-hot);
+  flex: none;
 }
 
-.mc-reserve-callout {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #FFFFFF;
-  margin-bottom: 0.35rem;
-  line-height: 1.3;
-}
-
-.callout-amount {
-  color: #FFB800;
-  font-size: 1.6rem;
-  font-weight: 900;
-  text-shadow: 0 0 15px rgba(255, 184, 0, 0.4);
-}
-
-.callout-note {
-  font-size: 0.85rem;
-  color: #9CA3AF;
-  line-height: 1.4;
-  margin: 0;
-}
-
-.mc-cta-buttons-row {
+.mc-spec-val {
   display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.mc-spec-val strong {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--paper);
+}
+
+.mc-spec-val span {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+/* ---------- Pase de reserva (superficie roja, texto tintado cálido) ---------- */
+
+.mc-ticket {
+  background: var(--red);
+  color: #ffffff;
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  display: grid;
+  gap: 1.1rem;
+}
+
+.mc-ticket-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.mc-ticket-heading {
+  font-stretch: 115%;
+  font-weight: 800;
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.mc-ticket-total {
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(5, 5, 5, 0.28);
+  color: #fff2f2;
+}
+
+.mc-ticket-note {
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: #ffe6e6;
+  max-width: 52ch;
+}
+
+.mc-ticket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.35rem;
+}
+
+.btn--ticket-ghost {
+  --btn-bg: transparent;
+  --btn-fg: #ffffff;
+  --btn-bd: rgba(255, 240, 240, 0.55);
+}
+
+@media (hover: hover) {
+  .btn--ticket-ghost:hover {
+    --btn-bg: rgba(5, 5, 5, 0.18);
+    --btn-bd: #ffffff;
+  }
+}
+
+/* ---------- Columna derecha: foto real + temario ---------- */
+
+.mc-photo {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+}
+
+.mc-photo img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.mc-caption {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  flex-wrap: wrap;
-  width: 100%;
+  padding: 0.85rem 1.15rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
 }
 
-.btn-reserve-instant {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: linear-gradient(135deg, #FF9500 0%, #C90000 100%);
-  color: #FFFFFF;
-  font-weight: 800;
-  padding: 0.95rem 1.8rem;
-  border-radius: 12px;
-  text-decoration: none;
-  box-shadow: 0 8px 25px rgba(255, 149, 0, 0.35);
-  transition: all 0.3s ease;
+.mc-caption .mono {
+  color: var(--paper);
+  font-size: 0.8125rem;
 }
 
-.btn-reserve-instant:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(255, 149, 0, 0.5);
-  color: #FFFFFF;
-}
-
-.btn-view-curriculum {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #FFFFFF;
-  font-weight: 700;
-  padding: 0.95rem 1.6rem;
-  border-radius: 12px;
-  text-decoration: none;
-  transition: all 0.2s ease;
-}
-
-.btn-view-curriculum:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.4);
-}
-
-/* Topics Mini Card on Right */
-.mc-topics-preview-card {
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  padding: 1.25rem;
-  margin: 1.5rem 0 1rem;
-  width: 100%;
-}
-
-.topics-preview-title {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #9CA3AF;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 0.75rem;
-  text-align: left;
-}
-
-.topics-mini-chips-grid {
+.mc-syllabus {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-  text-align: left;
+  gap: 1.15rem;
 }
 
-.mini-chip {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #E5E7EB;
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 0.4rem 0.65rem;
-  border-radius: 8px;
+.mc-syllabus-head {
   display: flex;
-  align-items: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
 }
 
-@media (max-width: 600px) {
-  .topics-mini-chips-grid {
-    grid-template-columns: 1fr;
+.mc-syllabus-title {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.mc-syllabus-sub {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.mc-modules {
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.mc-module-item {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr auto;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.mc-module-num {
+  font-size: 0.8125rem;
+  color: var(--red-hot);
+}
+
+.mc-module-name {
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.mc-module-tag {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.mc-syllabus-link {
+  justify-self: start;
+  font-size: 0.9375rem;
+  margin-top: 0.25rem;
+}
+
+@media (min-width: 600px) {
+  .mc-spec {
+    grid-template-columns: 9.5rem 1fr;
+    align-items: baseline;
+    gap: 1.25rem;
   }
-  .btn-reserve-instant,
-  .btn-view-curriculum {
-    width: 100%;
-    justify-content: center;
+}
+
+@media (min-width: 960px) {
+  .mc-head {
+    grid-template-columns: 1.15fr 1fr;
+    align-items: end;
+  }
+  .mc-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+@media (max-width: 599px) {
+  .mc-ticket-actions .btn {
+    flex: 1 1 100%;
   }
 }

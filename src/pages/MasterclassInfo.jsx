@@ -1,340 +1,208 @@
 import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
-import {
-  Calendar,
-  MapPin,
-  Clock,
-  BookOpen,
-  CheckCircle,
-  ArrowLeft,
-  Users,
-  Sparkles,
-  Zap,
-  Code,
-  Terminal,
-  MessageSquare,
-  Wrench,
-  Landmark,
-  Network,
-  TrendingUp,
-  ShieldCheck,
-  DollarSign,
-  Laptop,
-  Mail,
-  Globe
-} from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { ArrowLeft, ArrowUpRight, Calendar, Clock, MapPin, Users } from 'lucide-react';
+import Reveal from '../components/Reveal';
 import FlipClock from '../components/FlipClock';
+import { MASTERCLASS, MODULES, REQUIREMENTS } from '../data/site';
 import './MasterclassInfo.css';
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
-};
-
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15
-    }
-  }
-};
+const OVERVIEW_SPECS = [
+  {
+    icon: Calendar,
+    label: 'Fechas',
+    value: MASTERCLASS.dates,
+    note: `${MASTERCLASS.days} presenciales`,
+  },
+  {
+    icon: Clock,
+    label: 'Horario',
+    value: MASTERCLASS.schedule,
+    note: MASTERCLASS.scheduleNote,
+  },
+  {
+    icon: MapPin,
+    label: 'Ubicación',
+    value: MASTERCLASS.venue,
+    note: MASTERCLASS.city,
+  },
+  {
+    icon: Users,
+    label: 'Modalidad',
+    value: 'Grupos reducidos · 100% práctico',
+    note: 'Trabajamos solo con herramientas gratuitas',
+  },
+];
 
 const MasterclassInfo = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const WHATSAPP_RESERVATION_URL = "https://wa.me/584244980621?text=Hola!%20Quiero%20apartar%20mi%20cupo%20para%20la%20Masterclass%20de%20IA%20(14%20y%2016%20de%20diciembre)%20con%20solo%20%245%20USD.";
-
-  const modules = [
-    {
-      id: 1,
-      title: "Programación con IA",
-      icon: <Code size={24} />,
-      badge: "Desarrollo",
-      description: "Crea software, scripts y páginas web x10 más rápido con asistentes 100% gratuitos y sin saber programar."
-    },
-    {
-      id: 2,
-      title: "Ingeniería de Prompts",
-      icon: <MessageSquare size={24} />,
-      badge: "Técnica",
-      description: "Fórmulas clave para comunicarte con la IA y extraer respuestas exactas, profesionales y sin errores."
-    },
-    {
-      id: 3,
-      title: "Arsenal de Herramientas",
-      icon: <Wrench size={24} />,
-      badge: "Gratis",
-      description: "Las mejores plataformas 100% gratuitas para generar texto, imágenes de alta calidad, clonación de voz y video."
-    },
-    {
-      id: 4,
-      title: "Historia de la IA",
-      icon: <Landmark size={24} />,
-      badge: "Fundamentos",
-      description: "Recorrido dinámico desde Turing hasta los modelos actuales para entender hacia dónde va el futuro."
-    },
-    {
-      id: 5,
-      title: "Ecosistema de IA",
-      icon: <Network size={24} />,
-      badge: "Agentes",
-      description: "Aprende cómo interactúan modelos abiertos, asistentes y bases de datos en proyectos prácticos."
-    },
-    {
-      id: 6,
-      title: "Vías de Monetización",
-      icon: <TrendingUp size={24} />,
-      badge: "Negocios",
-      description: "Modelos de negocio reales para generar ingresos vendiendo servicios, automatizaciones y soluciones con IA."
-    }
-  ];
-
   return (
-    <div className="mc-info-page">
-      <div className="container">
-        
-        {/* Navegación de retorno */}
-        <motion.div 
-          className="back-nav"
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-        >
-          <Link to="/" className="back-link">
-            <ArrowLeft size={20} /> Volver al Inicio
+    <div className="mci">
+      {/* Cabecera y reserva */}
+      <section className="mci-hero">
+        <div className="wrap">
+          <Link to="/" className="mci-back">
+            <ArrowLeft size={16} />
+            <span>Volver al inicio</span>
           </Link>
-        </motion.div>
 
-        {/* Header Principal */}
-        <motion.div 
-          className="mc-header"
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          <span className="section-subtitle text-accent">EDICIÓN PRESENCIAL • VALENCIA, VENEZUELA</span>
-          <h1 className="mc-title">Master Class <br/><span className="gradient-text">de Inteligencia Artificial</span></h1>
-          <p className="mc-intro">
-            2 días intensivos de entrenamiento práctico. Domina herramientas de IA 100% gratuitas para acelerar tu trabajo y generar ingresos.
-          </p>
-        </motion.div>
-
-        {/* Tarjeta Unificada de Convocatoria & Reserva */}
-        <motion.div 
-          className="mc-unified-booking-card glass-card"
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          <div className="booking-top-badges">
-            <span className="badge-live"><span className="status-live-dot"></span> 14 Y 16 DE DICIEMBRE • 4 A 7 PM</span>
-            <span className="badge-tools">⚡ HERRAMIENTAS 100% GRATIS</span>
+          <div className="mci-head">
+            <Reveal as="h1" className="display mci-title">
+              Masterclass de inteligencia artificial
+            </Reveal>
+            <Reveal as="p" className="mci-lede" delay={0.08}>
+              Dos días intensivos de entrenamiento práctico en Valencia. Domina herramientas de
+              IA 100% gratuitas para acelerar tu trabajo, automatizar tareas y generar nuevas
+              fuentes de ingresos.
+            </Reveal>
           </div>
 
-          <div className="booking-clock-row">
-            <FlipClock targetDate="2026-12-14T16:00:00" />
-          </div>
+          <div className="mci-overview">
+            <div className="mci-overview-left">
+              <Reveal>
+                <dl className="mci-specs">
+                  {OVERVIEW_SPECS.map(({ icon: Icon, label, value, note }) => (
+                    <div key={label} className="mci-spec">
+                      <dt className="mci-spec-term">
+                        <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
+                        <span>{label}</span>
+                      </dt>
+                      <dd className="mci-spec-val">
+                        <strong>{value}</strong>
+                        <span>{note}</span>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </Reveal>
 
-          <div className="booking-price-row">
-            <div className="booking-price-info">
-              <span className="price-tag-sub">Inversión Total: $35 USD</span>
-              <div className="price-main-callout">
-                Aparta hoy con solo <strong className="text-highlight">$5 USD</strong>
-              </div>
-              <p className="price-mini-note">Congelas tu cupo con $5 y abonas los $30 restantes el día de la clase.</p>
+              <FlipClock targetDate={MASTERCLASS.startISO} />
             </div>
 
-            <a 
-              href={WHATSAPP_RESERVATION_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-primary booking-cta-btn pulse-btn"
-            >
-              <Sparkles size={18} />
-              <span>Apartar Cupo por $5</span>
-            </a>
-          </div>
+            <Reveal className="mci-pass" delay={0.1}>
+              <div className="mci-pass-top">
+                <h2 className="mci-pass-title">
+                  Aparta hoy con ${MASTERCLASS.deposit} USD
+                </h2>
+                <span className="mci-pass-total mono">Inversión total: ${MASTERCLASS.price} USD</span>
+              </div>
 
-          <div className="booking-quick-pills">
-            <span>📅 14 y 16 Dic (2 días)</span>
-            <span>⏰ 4:00 PM a 7:00 PM (6 hrs)</span>
-            <span>📍 Big Low Center, San Diego</span>
-            <span>👥 Cupos Estrictamente Limitados</span>
-          </div>
-        </motion.div>
+              <p className="mci-pass-text">
+                Congelas tu cupo con ${MASTERCLASS.deposit} USD por WhatsApp y abonas los $
+                {MASTERCLASS.price - MASTERCLASS.deposit} restantes el primer día de clase.
+                Los cupos son estrictamente limitados para acompañar cada ejercicio en persona.
+              </p>
 
-        {/* ============================================================== */}
-        {/* TEMARIO OFICIAL COMPLETO (LOS 6 PUNTOS CLAVE)                   */}
-        {/* ============================================================== */}
-        <section className="mc-curriculum-section">
-          <motion.div 
-            className="curriculum-header text-center"
-            variants={fadeInUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
-            <span className="section-subtitle text-accent">PROGRAMA ACADÉMICO</span>
-            <h2 className="curriculum-title">Contenido de la Master Class</h2>
-            <p className="curriculum-desc">
-              6 módulos prácticos diseñados para aprender sin enredos y con herramientas 100% gratuitas.
-            </p>
-          </motion.div>
-
-          <motion.div 
-            className="curriculum-modules-grid"
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
-            {modules.map((mod) => (
-              <motion.div 
-                key={mod.id} 
-                className="curriculum-module-card glass-card"
-                variants={fadeInUp}
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
+              <a
+                href={MASTERCLASS.reserveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn--ink btn--lg is-diagonal mci-pass-btn"
               >
-                <div className="module-topbar">
-                  <div className="module-icon-badge">
-                    {mod.icon}
-                  </div>
-                  <span className="module-tag">{mod.badge}</span>
+                Apartar mi cupo por ${MASTERCLASS.deposit} USD <ArrowUpRight size={18} />
+              </a>
+
+              <p className="mci-pass-meta mono">
+                {MASTERCLASS.datesShort} · {MASTERCLASS.schedule} · {MASTERCLASS.venue}
+              </p>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Programa académico sobre superficie clara */}
+      <section className="mci-program">
+        <div className="wrap">
+          <div className="mci-section-head">
+            <Reveal as="h2" className="display mci-section-title">
+              Programa de 6 módulos
+            </Reveal>
+            <Reveal as="p" className="mci-section-intro mci-section-intro--ink" delay={0.06}>
+              Diseñado para aprender sin tecnicismos innecesarios y salir aplicando inteligencia
+              artificial desde el primer día con plataformas 100% gratuitas.
+            </Reveal>
+          </div>
+
+          <ol className="mci-modules">
+            {MODULES.map((mod, idx) => (
+              <Reveal as="li" key={mod.title} className="mci-module" delay={idx * 0.04}>
+                <span className="mci-module-num mono" aria-hidden="true">
+                  0{idx + 1}
+                </span>
+                <div className="mci-module-body">
+                  <h3 className="mci-module-title">{mod.title}</h3>
+                  <p className="mci-module-tag">{mod.tag}</p>
+                  <p className="mci-module-text">{mod.text}</p>
                 </div>
-
-                <div className="module-number">Módulo 0{mod.id}</div>
-                <h3 className="module-title">{mod.title}</h3>
-                <p className="module-description">{mod.description}</p>
-              </motion.div>
+              </Reveal>
             ))}
-          </motion.div>
-        </section>
+          </ol>
+        </div>
+      </section>
 
-        {/* ============================================================== */}
-        {/* REQUISITOS (SINTETIZADOS PARA MÓVIL)                           */}
-        {/* ============================================================== */}
-        <section className="mc-requirements-section">
-          <motion.div 
-            className="curriculum-header text-center"
-            variants={fadeInUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
-            <span className="section-subtitle text-accent">PREPARACIÓN</span>
-            <h2 className="curriculum-title">Requisitos Básicos</h2>
-            <p className="curriculum-desc">
-              Lo indispensable para asistir. Diseñado para que cualquier persona participe sin complicaciones.
-            </p>
-          </motion.div>
-
-          <motion.div 
-            className="requirements-compact-grid"
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
-            <motion.div className="req-compact-card glass-card req-featured" variants={fadeInUp}>
-              <div className="req-compact-header">
-                <div className="req-compact-icon req-laptop-badge"><Laptop size={24} /></div>
-                <span className="req-tag-highlight">RECOMENDADO</span>
-              </div>
-              <h3 className="req-compact-title">Laptop (Preferiblemente)</h3>
-              <p className="req-compact-desc">
-                Para hacer las prácticas en vivo junto al instructor. Si no tienes laptop, igualmente puedes asistir y tomar notas.
-              </p>
-            </motion.div>
-
-            <motion.div className="req-compact-card glass-card" variants={fadeInUp}>
-              <div className="req-compact-header">
-                <div className="req-compact-icon"><Sparkles size={24} /></div>
-                <span className="req-tag-neutral">PARA TODOS</span>
-              </div>
-              <h3 className="req-compact-title">Cero Experiencia</h3>
-              <p className="req-compact-desc">
-                No necesitas saber programar ni tener conocimientos previos. Iniciamos desde cero paso a paso.
-              </p>
-            </motion.div>
-
-            <motion.div className="req-compact-card glass-card" variants={fadeInUp}>
-              <div className="req-compact-header">
-                <div className="req-compact-icon"><Mail size={24} /></div>
-                <span className="req-tag-neutral">ACCESO</span>
-              </div>
-              <h3 className="req-compact-title">Correo Activo</h3>
-              <p className="req-compact-desc">
-                Para registrarte al instante en las herramientas y plataformas 100% gratuitas que usaremos.
-              </p>
-            </motion.div>
-          </motion.div>
-        </section>
-
-        {/* Galería de la 1era Edición */}
-        <motion.div 
-          className="mc-gallery"
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          <div className="gallery-header">
-            <span className="section-subtitle text-accent">TRAYECTORIA & ÉXITO</span>
-            <h2>Nuestra 1era Edición</h2>
-            <p>Así vivimos la Primera Master Class con cupos agotados</p>
-          </div>
-          <div className="gallery-image-wrapper">
-            <img 
-              src="/Primera-master-class/Foto-1-master.jpeg" 
-              alt="Primera Master Class" 
-              className="gallery-image"
-              onError={(e) => {
-                e.target.src = "https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=1000&auto=format&fit=crop";
-              }}
-            />
-            <div className="image-caption">Primera Master Class - Comunidad, Aprendizaje y Transformación Digital</div>
-          </div>
-        </motion.div>
-        
-        {/* Llamada a la acción final */}
-        <motion.div 
-          className="mc-cta-section"
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          <div className="cta-fire-badge">🔥 ÚLTIMOS CUPOS DISPONIBLES</div>
-          <h2>¿Listo para liderar con IA?</h2>
-          <p>
-            Aparta tu lugar con solo <strong>$5 USD</strong> y cancela los $30 restantes el día de la clase.
-          </p>
-          
-          <div className="cta-actions-wrap">
-            <a 
-              href={WHATSAPP_RESERVATION_URL} 
-              target="_blank" 
-              rel="noreferrer" 
-              className="btn-primary large pulse-btn"
-            >
-              <Sparkles size={20} />
-              <span>Apartar mi Cupo por $5 USD</span>
-            </a>
+      {/* Requisitos + Primera edición */}
+      <section className="mci-details">
+        <div className="wrap">
+          <div className="mci-section-head">
+            <Reveal as="h2" className="display mci-section-title">
+              Requisitos básicos
+            </Reveal>
+            <Reveal as="p" className="mci-section-intro" delay={0.06}>
+              Lo indispensable para asistir. Pensado para que cualquier persona participe sin
+              complicaciones técnicas.
+            </Reveal>
           </div>
 
-          <p className="cta-hours-reminder">
-            📅 14 y 16 Dic • ⏰ 4:00 PM a 7:00 PM • 📍 Big Low Center, San Diego
-          </p>
-        </motion.div>
+          <ul className="mci-reqs">
+            {REQUIREMENTS.map((req, idx) => (
+              <Reveal as="li" key={req.title} className="mci-req" delay={idx * 0.06}>
+                <h3 className="mci-req-title">{req.title}</h3>
+                <p className="mci-req-text">{req.text}</p>
+              </Reveal>
+            ))}
+          </ul>
 
-      </div>
+          <div className="mci-edition">
+            <div className="mci-edition-copy">
+              <Reveal as="h2" className="display mci-edition-title">
+                Primera edición con cupos agotados
+              </Reveal>
+              <Reveal as="p" className="mci-edition-text" delay={0.08}>
+                Así vivimos nuestra primera Masterclass presencial en Valencia: aprendizaje
+                práctico en grupo reducido, preguntas resueltas en vivo y herramientas listas
+                para usar al día siguiente.
+              </Reveal>
+              <Reveal delay={0.14}>
+                <a
+                  href={MASTERCLASS.reserveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn--lg is-diagonal"
+                >
+                  Reservar mi lugar por ${MASTERCLASS.deposit} USD <ArrowUpRight size={18} />
+                </a>
+              </Reveal>
+            </div>
+
+            <Reveal as="figure" className="mci-edition-photo" delay={0.08}>
+              <img
+                src="/Primera-master-class/Foto-1-master.jpeg"
+                alt="Asistentes de la primera edición de la Masterclass de IA de Unleash"
+                loading="lazy"
+                decoding="async"
+                width={1080}
+                height={607}
+              />
+              <figcaption className="mci-edition-caption">
+                <span>Primera Masterclass · Valencia, Carabobo</span>
+                <span className="mono">1ª edición</span>
+              </figcaption>
+            </Reveal>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

@@ -1,0 +1,160 @@
+/* Sección clara: el trabajo de los clientes se ve sobre papel */
+.work {
+  background: var(--paper);
+  color: var(--ink);
+  padding-block: var(--section);
+}
+
+.work ::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.work :focus-visible {
+  outline-color: var(--red);
+}
+
+.work-head {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.work-title {
+  font-size: clamp(2.75rem, 7vw, 6rem);
+}
+
+.work-intro {
+  color: var(--muted-paper);
+  font-size: clamp(1.0625rem, 0.5vw + 0.95rem, 1.25rem);
+  max-width: 46ch;
+}
+
+.work-list {
+  display: grid;
+  gap: clamp(4.5rem, 10vw, 8rem);
+}
+
+.case {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.case-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--ink);
+  box-shadow: 0 30px 60px -30px rgba(5, 5, 5, 0.45);
+}
+
+.case-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 1.1s var(--ease-out);
+}
+
+/* Proyecto móvil: la captura vertical se muestra como pantalla de teléfono */
+.case--portrait .case-media {
+  display: grid;
+  place-items: center;
+  background: var(--ink-3);
+}
+
+.case--portrait .case-media img {
+  width: auto;
+  height: 88%;
+  aspect-ratio: 2 / 3;
+  border-radius: 18px;
+  object-fit: cover;
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.8);
+}
+
+.case-chip {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.35s var(--ease-out),
+    transform 0.5s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .case-media:hover img {
+    transform: scale(1.035);
+  }
+  .case-media:hover .case-chip {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (hover: none) {
+  .case-chip {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.case-body {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+}
+
+.case-category {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--red);
+}
+
+.case-title {
+  font-size: clamp(2.25rem, 4.6vw, 4rem);
+}
+
+.case-text {
+  color: var(--muted-paper);
+  max-width: 42ch;
+}
+
+.case-link {
+  justify-self: start;
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 900px) {
+  .work-head {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: end;
+  }
+  .case {
+    grid-template-columns: 7fr 4fr;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: end;
+  }
+  .case--flip {
+    grid-template-columns: 4fr 7fr;
+  }
+  .case--flip .case-media {
+    order: 2;
+  }
+  .case-body {
+    padding-bottom: 0.5rem;
+  }
+}

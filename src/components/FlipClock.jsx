@@ -1,70 +1,48 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import './FlipClock.css';
 
-const AnimatedDigit = ({ value, label }) => {
-  // Asegurar que el valor tenga dos dígitos
-  const formattedValue = value < 10 ? `0${value}` : value;
-  
-  return (
-    <div className="flip-unit-container">
-      <div className="flip-card">
-        <AnimatePresence mode="popLayout">
-          <motion.div
-            key={formattedValue}
-            initial={{ rotateX: -90, opacity: 0, y: -20 }}
-            animate={{ rotateX: 0, opacity: 1, y: 0 }}
-            exit={{ rotateX: 90, opacity: 0, y: 20 }}
-            transition={{ type: "spring", stiffness: 120, damping: 20 }}
-            className="flip-digit"
-          >
-            {formattedValue}
-          </motion.div>
-        </AnimatePresence>
-      </div>
-      <span className="flip-label">{label}</span>
-    </div>
-  );
-};
-
-const FlipClock = ({ targetDate, className = "" }) => {
-  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
-
-  function calculateTimeLeft() {
-    const difference = +new Date(targetDate) - +new Date();
-    let timeLeft = {};
-
-    if (difference > 0) {
-      timeLeft = {
-        days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-        minutes: Math.floor((difference / 1000 / 60) % 60),
-        seconds: Math.floor((difference / 1000) % 60),
-      };
-    } else {
-      timeLeft = { days: 0, hours: 0, minutes: 0, seconds: 0 };
-    }
-
-    return timeLeft;
+function computeLeft(targetDate) {
+  const diff = Date.parse(targetDate) - Date.now();
+  if (!Number.isFinite(diff) || diff <= 0) {
+    return { active: false, days: 0, hours: 0, minutes: 0, seconds: 0 };
   }
+  return {
+    active: true,
+    days: Math.floor(diff / 86400000),
+    hours: Math.floor((diff / 3600000) % 24),
+    minutes: Math.floor((diff / 60000) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
+  };
+}
+
+const pad = (n) => String(n).padStart(2, '0');
+
+const FlipClock = ({ targetDate, className = '' }) => {
+  const [left, setLeft] = useState(() => computeLeft(targetDate));
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft(calculateTimeLeft());
-    }, 1000);
-
-    return () => clearInterval(timer);
+    setLeft(computeLeft(targetDate));
+    const id = setInterval(() => setLeft(computeLeft(targetDate)), 1000);
+    return () => clearInterval(id);
   }, [targetDate]);
 
+  if (!left.active) return null;
+
+  const units = [
+    { value: pad(left.days), label: 'Días' },
+    { value: pad(left.hours), label: 'Horas' },
+    { value: pad(left.minutes), label: 'Min' },
+    { value: pad(left.seconds), label: 'Seg' },
+  ];
+
   return (
-    <div className={`flip-clock-wrapper ${className}`}>
-      <AnimatedDigit value={timeLeft.days} label="Días" />
-      <span className="flip-separator">:</span>
-      <AnimatedDigit value={timeLeft.hours} label="Horas" />
-      <span className="flip-separator">:</span>
-      <AnimatedDigit value={timeLeft.minutes} label="Minutos" />
-      <span className="flip-separator">:</span>
-      <AnimatedDigit value={timeLeft.seconds} label="Segundos" />
+    <div className={`clock ${className}`} role="timer" aria-live="off">
+      {units.map((u) => (
+        <div key={u.label} className="clock-cell">
+          <span className="clock-num mono">{u.value}</span>
+          <span className="clock-label">{u.label}</span>
+        </div>
+      ))}
     </div>
   );
 };

@@ -1,18 +1,18 @@
 import React from 'react';
 import Hero from '../components/Hero';
-import About from '../components/About';
+import Marquee from '../components/Marquee';
+import Services from '../components/Services';
+import Work from '../components/Work';
 import Masterclass from '../components/Masterclass';
-import Catalog from '../components/Catalog';
 
-const Home = () => {
-  return (
-    <main style={{ position: 'relative', zIndex: 1 }}>
-      <Hero />
-      <About />
-      <Masterclass />
-      <Catalog />
-    </main>
-  );
-};
+const Home = () => (
+  <>
+    <Hero />
+    <Marquee />
+    <Services />
+    <Work />
+    <Masterclass />
+  </>
+);
 
 export default Home;

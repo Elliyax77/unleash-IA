@@ -1,212 +1,150 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Mail, MessageCircle, ChevronUp } from 'lucide-react';
-
-const InstagramIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
-  </svg>
-);
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowUp, ArrowUpRight, Mail, SlidersHorizontal } from 'lucide-react';
+import { Wordmark } from './Brand';
+import Reveal from './Reveal';
+import { CONTACT, WA_QUOTE } from '../data/site';
 import './Footer.css';
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0 }
-};
-
-const scaleIn = {
-  hidden: { opacity: 0, scale: 0.5 },
-  visible: { opacity: 1, scale: 1 }
-};
-
 const Footer = ({ onOpenLegal, onOpenCookieSettings }) => {
+  const { pathname } = useLocation();
+  const onHome = pathname === '/';
+  const href = (id) => (onHome ? `#${id}` : `/#${id}`);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <footer className="footer" id="contacto">
-      <div className="container footer-content">
-        <motion.div
-          className="footer-brand"
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="logo-text-top" style={{ fontSize: '1.8rem', marginBottom: '10px' }}>
-            <span>UNL</span>
-            <div className="logo-e" style={{ height: '1.2rem', gap: '3px' }}>
-              <div style={{ width: '16px', height: '4px' }}></div>
-              <div style={{ width: '16px', height: '4px' }}></div>
-              <div style={{ width: '16px', height: '4px' }}></div>
-            </div>
-            <span>ASH</span>
+      {/* Bloque de cierre y conversión */}
+      <div className="footer-pitch">
+        <div className="wrap footer-pitch-inner">
+          <div className="footer-pitch-copy">
+            <Reveal as="h2" className="display footer-pitch-title">
+              ¿Hacemos la web de tu negocio?
+            </Reveal>
+            <Reveal as="p" className="footer-pitch-lede" delay={0.08}>
+              Cuéntanos qué vendes y te mostramos cómo convertir tu página en un canal real de
+              pedidos y clientes. Sin compromiso y con respuesta en menos de 24 horas.
+            </Reveal>
           </div>
-          <p className="footer-desc">Soluciones con Inteligencia Artificial. Elevamos los estándares del desarrollo web.</p>
-        </motion.div>
 
-        <motion.div
-          className="footer-links"
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-        >
-          <h4>Navegación</h4>
-          <motion.a
-            href="#inicio"
-            whileHover={{ x: 5, color: '#c90000' }}
-            transition={{ duration: 0.2 }}
-          >
-            Inicio
-          </motion.a>
-          <motion.a
-            href="#masterclass"
-            whileHover={{ x: 5, color: '#c90000' }}
-            transition={{ duration: 0.2 }}
-          >
-            Masterclass IA
-          </motion.a>
-          <motion.a
-            href="#catalogo"
-            whileHover={{ x: 5, color: '#c90000' }}
-            transition={{ duration: 0.2 }}
-          >
-            Catálogo Web
-          </motion.a>
-        </motion.div>
-
-        <motion.div
-          className="footer-contact"
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-        >
-          <h4>Conecta con nosotros</h4>
-          <div className="social-links">
-            {[
-              { href: "https://www.instagram.com/unleash_ia?utm_source=qr", icon: <InstagramIcon />, cls: "" },
-              { href: "mailto:contacto@unleash.com", icon: <Mail size={20} />, cls: "" },
-              { href: "https://wa.me/584244980621?text=Hola!%20Vengo%20de%20la%20página%20web", icon: <MessageCircle size={20} />, cls: "whatsapp" }
-            ].map((social, idx) => (
-              <motion.a
-                key={idx}
-                href={social.href}
-                target={social.href.startsWith('http') ? "_blank" : undefined}
-                rel={social.href.startsWith('http') ? "noreferrer" : undefined}
-                className={`social-icon ${social.cls}`}
-                variants={scaleIn}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 0.4 + idx * 0.1 }}
-                whileHover={{ scale: 1.2, y: -3 }}
-                whileTap={{ scale: 0.9 }}
-              >
-                {social.icon}
-              </motion.a>
-            ))}
-          </div>
-          <motion.p
-            className="contact-number"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.7 }}
-          >
-            +58 424 498 0621
-          </motion.p>
-        </motion.div>
+          <Reveal className="footer-pitch-actions" delay={0.14}>
+            <a
+              href={WA_QUOTE}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn--lg is-diagonal"
+            >
+              Cotizar mi web por WhatsApp <ArrowUpRight size={18} />
+            </a>
+            <a href={`mailto:${CONTACT.email}`} className="btn btn--ghost btn--lg">
+              <Mail size={18} /> {CONTACT.email}
+            </a>
+          </Reveal>
+        </div>
       </div>
 
-      {/* Barra de Enlaces Legales Accesibles */}
-      <div className="container">
-        <div className="footer-legal-bar">
-          <ul className="legal-links-list">
+      {/* Directorio del estudio */}
+      <div className="wrap footer-directory">
+        <div className="footer-col footer-col--brand">
+          <a href={onHome ? '#top' : '/'} className="footer-wordmark" aria-label="Unleash AI">
+            <Wordmark />
+          </a>
+          <p className="footer-bio">
+            Soluciones con inteligencia artificial, páginas web a medida y formación presencial
+            desde {CONTACT.city}.
+          </p>
+        </div>
+
+        <nav className="footer-col" aria-label="Mapa del sitio">
+          <h3 className="footer-heading">Navegación</h3>
+          <ul className="footer-list">
+            <li><a href={href('servicios')}>Servicios</a></li>
+            <li><a href={href('trabajo')}>Trabajo reciente</a></li>
+            <li><a href={href('masterclass')}>Masterclass IA</a></li>
+            <li><Link to="/masterclass-2">Temario de la Masterclass</Link></li>
+          </ul>
+        </nav>
+
+        <div className="footer-col">
+          <h3 className="footer-heading">Contacto directo</h3>
+          <ul className="footer-list">
             <li>
-              <button 
-                type="button" 
-                onClick={() => onOpenLegal && onOpenLegal('avisoLegal')}
-                className="footer-legal-link"
-              >
-                Aviso Legal
-              </button>
+              <a href={WA_QUOTE} target="_blank" rel="noreferrer" className="footer-ext">
+                <span className="mono">{CONTACT.phoneLabel}</span>
+                <ArrowUpRight size={15} />
+              </a>
             </li>
-            <li className="legal-sep" aria-hidden="true">•</li>
             <li>
-              <button 
-                type="button" 
-                onClick={() => onOpenLegal && onOpenLegal('privacidad')}
-                className="footer-legal-link"
+              <a
+                href={CONTACT.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="footer-ext"
               >
-                Política de Privacidad
-              </button>
+                <span>Instagram {CONTACT.instagramHandle}</span>
+                <ArrowUpRight size={15} />
+              </a>
             </li>
-            <li className="legal-sep" aria-hidden="true">•</li>
             <li>
-              <button 
-                type="button" 
-                onClick={() => onOpenLegal && onOpenLegal('cookies')}
-                className="footer-legal-link"
-              >
-                Política de Cookies
-              </button>
-            </li>
-            <li className="legal-sep" aria-hidden="true">•</li>
-            <li>
-              <button 
-                type="button" 
-                onClick={() => onOpenLegal && onOpenLegal('terminos')}
-                className="footer-legal-link"
-              >
-                Términos & Masterclass
-              </button>
-            </li>
-            <li className="legal-sep" aria-hidden="true">•</li>
-            <li>
-              <button 
-                type="button" 
-                onClick={() => onOpenCookieSettings && onOpenCookieSettings()}
-                className="footer-legal-link cookie-config-trigger"
-                title="Configurar preferencias de cookies"
-              >
-                ⚙️ Configurar Cookies
-              </button>
+              <a href={`mailto:${CONTACT.email}`} className="footer-ext">
+                <span>{CONTACT.email}</span>
+                <ArrowUpRight size={15} />
+              </a>
             </li>
           </ul>
         </div>
       </div>
 
-      <motion.div
-        className="footer-bottom border-top"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, delay: 0.3 }}
-      >
-        <div className="container bottom-content">
-          <p>&copy; 2026 UNLEASH - Soluciones con AI. Todos los derechos reservados.</p>
-          <motion.button
-            onClick={scrollToTop}
-            className="scroll-top"
-            whileHover={{ y: -3, color: '#c90000' }}
-            whileTap={{ scale: 0.9 }}
-          >
-            <ChevronUp size={20} /> Volver arriba
-          </motion.button>
+      {/* Barra legal y retorno */}
+      <div className="wrap footer-legal">
+        <ul className="footer-legal-links">
+          <li>
+            <button type="button" onClick={() => onOpenLegal?.('avisoLegal')}>
+              Aviso Legal
+            </button>
+          </li>
+          <li>
+            <button type="button" onClick={() => onOpenLegal?.('privacidad')}>
+              Política de Privacidad
+            </button>
+          </li>
+          <li>
+            <button type="button" onClick={() => onOpenLegal?.('cookies')}>
+              Política de Cookies
+            </button>
+          </li>
+          <li>
+            <button type="button" onClick={() => onOpenLegal?.('terminos')}>
+              Términos y Masterclass
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              onClick={() => onOpenCookieSettings?.()}
+              className="footer-cookie-btn"
+            >
+              <SlidersHorizontal size={14} aria-hidden="true" />
+              <span>Preferencias de cookies</span>
+            </button>
+          </li>
+        </ul>
+
+        <div className="footer-bottom-row">
+          <p className="footer-copy">
+            &copy; 2026 Unleash AI — Soluciones con AI. Todos los derechos reservados.
+          </p>
+          <button type="button" onClick={scrollToTop} className="footer-top-btn">
+            <span>Volver arriba</span>
+            <ArrowUp size={16} />
+          </button>
         </div>
-      </motion.div>
+      </div>
     </footer>
   );
 };
 
-
 export default Footer;
-

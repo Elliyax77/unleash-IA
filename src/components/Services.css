@@ -1,0 +1,131 @@
+.services {
+  padding-block: var(--section);
+}
+
+.services-head {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: clamp(3rem, 7vw, 5.5rem);
+}
+
+.services-title {
+  font-size: clamp(2.75rem, 7vw, 6rem);
+}
+
+.services-intro {
+  color: var(--muted);
+  font-size: clamp(1.0625rem, 0.5vw + 0.95rem, 1.25rem);
+  max-width: 46ch;
+}
+
+.services-list {
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.service-row {
+  position: relative;
+  display: grid;
+  gap: 0.9rem;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) 0;
+  border-top: 1px solid var(--line);
+  isolation: isolate;
+}
+
+/* Relleno rojo que sube al pasar el cursor */
+.service-row::before {
+  content: '';
+  position: absolute;
+  inset: -1px calc(var(--gutter) * -1) 0;
+  background: var(--red);
+  z-index: -1;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.service-title {
+  font-stretch: 112%;
+  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.service-text {
+  color: var(--muted);
+  max-width: 48ch;
+  transition: color 0.4s var(--ease-out);
+}
+
+.service-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--paper);
+}
+
+.service-cta svg {
+  color: var(--red);
+  transition:
+    transform 0.5s var(--ease-out),
+    color 0.3s;
+}
+
+@media (hover: hover) {
+  .service-row:hover::before {
+    transform: scaleY(1);
+  }
+  .service-row:hover .service-title {
+    transform: translateX(0.35em);
+  }
+  .service-row:hover .service-text {
+    color: rgba(240, 240, 240, 0.88);
+  }
+  .service-row:hover .service-cta svg {
+    color: var(--paper);
+    transform: translateX(6px);
+  }
+}
+
+.service-row:active::before {
+  transform: scaleY(1);
+}
+
+@media (min-width: 900px) {
+  .services-head {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: end;
+  }
+  .service-row {
+    grid-template-columns: 1.15fr 1fr 11rem;
+    align-items: center;
+    gap: 3rem;
+  }
+  .service-cta {
+    justify-self: end;
+  }
+  .service-cta span {
+    opacity: 0;
+    transform: translateX(-8px);
+    transition:
+      opacity 0.35s var(--ease-out),
+      transform 0.5s var(--ease-out);
+  }
+}
+
+@media (min-width: 900px) and (hover: hover) {
+  .service-row:hover .service-cta span {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 900px) and (hover: none) {
+  .service-cta span {
+    opacity: 1;
+    transform: none;
+  }
+}

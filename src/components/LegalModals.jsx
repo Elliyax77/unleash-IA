@@ -47,10 +47,6 @@ const LegalModals = ({ activeLegalDoc, onClose, onSwitchDoc }) => {
         {/* Encabezado del Modal Legal */}
         <div className="legal-modal-header">
           <div className="legal-header-titles">
-            <div className="legal-tag">
-              <Shield size={14} />
-              <span>CUMPLIMIENTO NORMATIVO Y LEGAL DIGITAL</span>
-            </div>
             <h2 className="legal-doc-title">{currentDoc.title}</h2>
             <span className="legal-update-date">Última actualización: {currentDoc.lastUpdated}</span>
           </div>
