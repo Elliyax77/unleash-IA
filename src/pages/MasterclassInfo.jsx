@@ -284,9 +284,9 @@ const MasterclassInfo = () => {
                 Ediciones presenciales con cupos agotados
               </Reveal>
               <Reveal as="p" className="mci-edition-text" delay={0.08}>
-                Así vivimos nuestras ediciones presenciales en Valencia: aprendizaje práctico en
-                grupo reducido, preguntas resueltas en vivo y herramientas listas para aplicar al
-                día siguiente.
+                Nuestras ediciones presenciales en Valencia combinan aprendizaje práctico en grupo
+                reducido, preguntas resueltas en vivo y herramientas listas para aplicar al día
+                siguiente.
               </Reveal>
               <Reveal className="mci-edition-actions" delay={0.14}>
                 <a
@@ -307,21 +307,6 @@ const MasterclassInfo = () => {
                 </a>
               </Reveal>
             </div>
-
-            <Reveal as="figure" className="mci-edition-photo" delay={0.08}>
-              <img
-                src="/Primera-master-class/Foto-1-master.jpeg"
-                alt="Asistentes de la Masterclass presencial de IA de Unleash en Valencia"
-                loading="lazy"
-                decoding="async"
-                width={1080}
-                height={607}
-              />
-              <figcaption className="mci-edition-caption">
-                <span>Masterclass presencial · Valencia, Carabobo</span>
-                <span className="mono">Cupos agotados</span>
-              </figcaption>
-            </Reveal>
           </div>
         </div>
       </section>

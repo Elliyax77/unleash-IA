@@ -208,21 +208,6 @@ const Masterclass = () => {
           </div>
 
           <div className="mc-right">
-            <Reveal as="figure" className="mc-photo" delay={0.06}>
-              <img
-                src="/Primera-master-class/Foto-1-master.jpeg"
-                alt="Grupo de asistentes de la primera edición de la Masterclass de Unleash AI en Valencia"
-                loading="lazy"
-                decoding="async"
-                width={1080}
-                height={607}
-              />
-              <figcaption className="mc-caption">
-                <span>Ediciones presenciales en Valencia</span>
-                <span className="mono">Cupos agotados</span>
-              </figcaption>
-            </Reveal>
-
             <Reveal className="mc-syllabus" delay={0.12}>
               <div className="mc-syllabus-head">
                 <h3 className="mc-syllabus-title">Los 6 módulos del programa</h3>

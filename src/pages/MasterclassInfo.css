@@ -377,6 +377,7 @@
   display: grid;
   gap: 1.35rem;
   justify-items: start;
+  max-width: 46rem;
 }
 
 .mci-edition-title {
@@ -392,35 +393,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
-}
-
-.mci-edition-photo {
-  border-radius: var(--radius);
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: rgba(11, 10, 14, 0.8);
-}
-
-.mci-edition-photo img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: center 25%;
-}
-
-.mci-edition-caption {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.85rem 1.15rem;
-  font-size: 0.875rem;
-  color: var(--muted);
-  border-top: 1px solid var(--line);
-}
-
-.mci-edition-caption .mono {
-  color: var(--paper);
 }
 
 @media (min-width: 600px) {
@@ -447,9 +419,6 @@
   .mci-reqs {
     grid-template-columns: repeat(3, 1fr);
     gap: 1.35rem;
-  }
-  .mci-edition {
-    grid-template-columns: 0.95fr 1.05fr;
   }
 }
 
