@@ -43,6 +43,13 @@
   gap: 0.75rem;
 }
 
+/* ---------- Base del footer (negro plano limpio) ---------- */
+
+.footer-base {
+  position: relative;
+  background: #060608;
+}
+
 /* ---------- Directorio ---------- */
 
 .footer-directory {

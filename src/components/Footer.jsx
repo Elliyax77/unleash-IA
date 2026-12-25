@@ -46,8 +46,9 @@ const Footer = ({ onOpenLegal, onOpenCookieSettings }) => {
         </div>
       </div>
 
-      {/* Directorio del estudio */}
-      <div className="wrap footer-directory">
+      {/* Directorio del estudio y barra legal sobre fondo negro limpio */}
+      <div className="footer-base">
+        <div className="wrap footer-directory">
         <div className="footer-col footer-col--brand">
           <a href={onHome ? '#top' : '/'} className="footer-wordmark" aria-label="Unleash AI">
             <Wordmark />
@@ -142,6 +143,7 @@ const Footer = ({ onOpenLegal, onOpenCookieSettings }) => {
             <ArrowUp size={16} />
           </button>
         </div>
+      </div>
       </div>
     </footer>
   );
