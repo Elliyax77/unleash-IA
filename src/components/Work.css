@@ -257,6 +257,26 @@
   font-size: 0.9rem;
 }
 
+.work-more {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(3rem, 6vw, 4.75rem);
+}
+
+.work-more-btn {
+  min-height: 48px;
+  padding: 0 1.6rem;
+  font-size: 0.95rem;
+}
+
+.work-more-icon {
+  transition: transform 0.28s var(--ease-out);
+}
+
+.work-more-icon.is-open {
+  transform: rotate(180deg);
+}
+
 @media (min-width: 900px) {
   .work-head {
     grid-template-columns: 1.1fr 1fr;

@@ -129,6 +129,14 @@ export const PROJECTS = [
     domain: 'kanko-travel-web.vercel.app',
   },
   {
+    title: 'KOVA',
+    category: 'Tienda streetwear 3D',
+    text: 'Perchero 3D interactivo con física de péndulo, identidad textil en terciopelo y tejido cable-knit, carrusel continuo y pedidos directos por WhatsApp.',
+    image: '/projects/kova.jpg',
+    url: 'https://github.com/Elliyax77/kova-streetwear',
+    domain: 'github.com/Elliyax77/kova-streetwear',
+  },
+  {
     title: 'Suplevit',
     category: 'Tienda online',
     text: 'Suplementos y vitaminas para niños con condiciones especiales. Compra simple y accesible, con pedido directo por WhatsApp.',
