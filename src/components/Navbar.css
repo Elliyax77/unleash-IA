@@ -76,9 +76,6 @@
 .nav-links {
   display: none;
   gap: 2.25rem;
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
 }
 
 .nav-link {
@@ -220,8 +217,14 @@
 }
 
 @media (min-width: 900px) {
+  .nav-brand {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
   .nav-links {
     display: flex;
+    order: -1;
   }
   .nav-cta {
     display: inline-flex;
