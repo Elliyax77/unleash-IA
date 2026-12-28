@@ -97,11 +97,12 @@ const Work = () => {
           <div className="work-more">
             <button
               type="button"
-              className="btn btn--ghost work-more-btn"
+              className="work-more-btn"
               onClick={() => setShowAll((prev) => !prev)}
               aria-expanded={showAll}
             >
-              <span>{showAll ? 'Ver menos proyectos' : `Ver más proyectos (+${hiddenCount})`}</span>
+              <span>{showAll ? 'Ver menos proyectos' : 'Ver más proyectos'}</span>
+              {!showAll && <span className="work-more-count mono">+{hiddenCount}</span>}
               <ChevronDown
                 size={18}
                 className={`work-more-icon ${showAll ? 'is-open' : ''}`}
