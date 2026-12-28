@@ -42,14 +42,14 @@ const Hero = () => (
   <section className="hero" id="top">
     <div className="wrap hero-inner">
       <h1 className="hero-title display">
-        <span className="sr-only">Tu negocio, desatado.</span>
+        <span className="sr-only">Tu negocio potenciado.</span>
 
         {/* Escritorio y tablet: 2 líneas */}
         <span className="hero-variant hero-variant--wide" aria-hidden="true">
-          <Line delay={0.1}>Tu negocio,</Line>
+          <Line delay={0.1}>Tu negocio</Line>
           <span className="hero-row">
             <HeroBars />
-            <Line delay={0.2}>desatado.</Line>
+            <Line delay={0.2}>potenciado.</Line>
           </span>
         </span>
 
@@ -59,8 +59,8 @@ const Hero = () => (
             <Line delay={0.1}>Tu</Line>
             <HeroBars delay={0.3} />
           </span>
-          <Line delay={0.17}>negocio,</Line>
-          <Line delay={0.24}>desatado.</Line>
+          <Line delay={0.17}>negocio</Line>
+          <Line delay={0.24}>potenciado.</Line>
         </span>
       </h1>
 
