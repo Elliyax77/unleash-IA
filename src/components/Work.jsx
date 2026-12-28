@@ -14,7 +14,7 @@ const Work = () => {
       <div className="wrap">
         <div className="work-head">
           <Reveal as="h2" className="display work-title">
-            Trabajo reciente
+            Portafolio
           </Reveal>
           <Reveal as="p" className="work-intro" delay={0.08}>
             No hacemos simples páginas web. Hacemos herramientas digitales pensadas para
